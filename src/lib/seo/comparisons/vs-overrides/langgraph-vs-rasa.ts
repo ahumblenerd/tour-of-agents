@@ -64,18 +64,27 @@ LangGraph saves a snapshot of the graph after every step, so you can [rewind, ed
 class State(TypedDict):
     messages: Annotated[list[str], operator.add]
     paused: str | None
+    order_id: str | None
 
 def router(state: State) -> Command:
     return Command(goto=classify(state["messages"][-1]))
 
+def detour(message: str) -> Command:  # the customer changed topic
+    update = {"messages": [message], "paused": "refund"}
+    return Command(goto="order", update=update)
+
 def refund(state: State) -> Command:
-    answer = interrupt("Which order should I refund?")
-    if classify(answer) != "refund":  # the customer changed topic
-        update = {"messages": [answer], "paused": "refund"}
-        return Command(goto="order", update=update)
-    if not is_yes(interrupt(f"Refund {answer}?")):
-        return Command(goto=END, update={"paused": None})
-    update = {"messages": [issue_refund(answer)], "paused": None}
+    order_id = state.get("order_id")
+    if not order_id:
+        answer = interrupt("Which order should I refund?")
+        if classify(answer) != "refund":
+            return detour(answer)
+        return Command(goto="refund", update={"order_id": answer})
+    answer = interrupt(f"Refund {order_id}?")
+    if classify(answer) != "refund":
+        return detour(answer)
+    done = [issue_refund(order_id)] if is_yes(answer) else []
+    update = {"messages": done, "paused": None, "order_id": None}
     return Command(goto=END, update=update)
 
 def order(state: State) -> Command:
@@ -85,7 +94,7 @@ def order(state: State) -> Command:
 def resume(state: State) -> Command:
     if is_yes(interrupt("Want to pick your refund back up?")):
         return Command(goto=state["paused"], update={"paused": None})
-    return Command(goto=END, update={"paused": None})
+    return Command(goto=END, update={"paused": None, "order_id": None})
 
 builder = StateGraph(State)
 for node in (router, refund, order, resume):
