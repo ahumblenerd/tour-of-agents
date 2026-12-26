@@ -27,6 +27,7 @@ const SKIP = new Set([
   "index.ts",
   // Already hand-rewritten this session — do not re-touch.
   "langchain-vs-rasa.ts",
+  "langgraph-vs-rasa.ts",
   "langchain-vs-mastra.ts",
   "anthropic-sdk-vs-langchain.ts",
   "agno-vs-crewai.ts",
