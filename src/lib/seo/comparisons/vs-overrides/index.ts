@@ -54,6 +54,7 @@ import langchainVsPydanticAi from "./langchain-vs-pydantic-ai";
 import langchainVsRasa from "./langchain-vs-rasa";
 import langchainVsVercelAiSdk from "./langchain-vs-vercel-ai-sdk";
 import langgraphVsMastra from "./langgraph-vs-mastra";
+import langgraphVsRasa from "./langgraph-vs-rasa";
 import mastraVsPydanticAi from "./mastra-vs-pydantic-ai";
 import mastraVsVercelAiSdk from "./mastra-vs-vercel-ai-sdk";
 import semanticKernelVsLangchain from "./semantic-kernel-vs-langchain";
@@ -103,6 +104,7 @@ export const vsCopyMap: Record<string, VsCopy> = {
   "langchain-vs-rasa": langchainVsRasa,
   "langchain-vs-vercel-ai-sdk": langchainVsVercelAiSdk,
   "langgraph-vs-mastra": langgraphVsMastra,
+  "langgraph-vs-rasa": langgraphVsRasa,
   "mastra-vs-pydantic-ai": mastraVsPydanticAi,
   "mastra-vs-vercel-ai-sdk": mastraVsVercelAiSdk,
   "semantic-kernel-vs-langchain": semanticKernelVsLangchain,
