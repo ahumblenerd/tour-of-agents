@@ -3,7 +3,7 @@ import type { FrameworkComparison } from "./types";
 export const rasa: FrameworkComparison = {
   slug: "rasa",
   name: "Rasa",
-  stats: { githubStars: 21114, githubForks: 4915, githubRepo: "RasaHQ/rasa", language: "Python", license: "Apache-2.0 (open-source version only)", firstRelease: "2016-10-14", lastUpdated: "2026-01-29", createdBy: "Rasa Technologies", productionReady: true, cloudOffering: "Rasa platform (free trial edition, Enterprise)" },
+  stats: { githubStars: 21114, githubForks: 4915, githubRepo: "RasaHQ/rasa", language: "Python", license: "Apache-2.0 (open-source version only)", firstRelease: "2016-10-14", lastUpdated: "2026-01-29", createdBy: "Rasa Technologies", productionReady: true, cloudOffering: "Self-managed or as a managed service" },
   title: "Rasa vs Building from Scratch",
   description:
     "Compare Rasa's agent building platform to plain Python. See what skills, the orchestrator, memory, and tool constraints actually do, and when ~60 lines is enough.",
