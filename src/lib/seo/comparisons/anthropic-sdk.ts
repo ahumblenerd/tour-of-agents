@@ -4,16 +4,16 @@ export const anthropicSdk: FrameworkComparison = {
   slug: "anthropic-sdk",
   name: "Anthropic Agent SDK",
   stats: { githubStars: 3122, githubForks: 582, githubRepo: "anthropics/anthropic-sdk-python", language: "Python", license: "MIT", firstRelease: "2023-01-17", lastUpdated: "2026-04-03", createdBy: "Anthropic", backedBy: "Google, Spark Capital", productionReady: true },
-  title: "Anthropic Agent SDK vs Building from Scratch",
+  title: "Claude Agent SDK (Anthropic) vs Plain Python: What It Actually Does",
   description:
-    "Compare the Anthropic Agent SDK (Claude Code as a library) to plain Python. See what built-in tools, MCP integration, and lifecycle hooks actually do — in ~60 lines.",
+    "The Claude Agent SDK is Anthropic's agent SDK: Claude Code's loop as a library. See what its built-in tools, MCP integration and lifecycle hooks actually do, next to the same agent in ~60 lines of plain Python.",
   keywords: [
-    "Anthropic Agent SDK", "Claude agent framework",
+    "Claude Agent SDK", "Anthropic Agent SDK", "Anthropic SDK vs Claude Agent SDK", "Claude agent framework",
     "Anthropic agents", "Claude Code SDK",
     "Anthropic Agent SDK vs", "Claude agent tutorial",
   ],
   intro:
-    "The Anthropic Agent SDK packages Claude Code's agent loop as a library. It provides built-in tools (file system, shell, web), deep MCP integration, and 18 lifecycle hooks for intercepting agent execution. But the underlying pattern is still a function, a dict, and a loop.",
+    "The Claude Agent SDK (often searched as the Anthropic Agent SDK; formerly the Claude Code SDK) packages Claude Code's agent loop as a library. It is different from the plain Anthropic SDK, which only wraps the Messages API. It provides built-in tools (file system, shell, web), deep MCP integration, and 18 lifecycle hooks for intercepting agent execution. But the underlying pattern is still a function, a dict, and a loop.",
   rows: [
     { concept: "Agent", framework: "Claude agent with built-in tools, MCP servers, and system prompt", plain: "A function that POSTs to `/messages` and returns the response" },
     { concept: "Tools", framework: "Built-in tools (`bash`, file read/write, web) + MCP server connections", plain: "A dict of callables: `tools = {\"bash\": run_command, \"read\": read_file}`" },

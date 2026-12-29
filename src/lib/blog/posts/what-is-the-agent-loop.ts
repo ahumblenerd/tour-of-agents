@@ -42,15 +42,20 @@ Call the LLM with the conversation history and available tools. If the response 
 export const whatIsTheAgentLoop: BlogPost = {
   slug: "what-is-the-agent-loop",
   title:
-    "The Agent Loop Explained: The 5-Line Pattern Behind Every AI Agent",
+    "What Is the Agent Loop? How AI Agents Work in 5 Lines of Python",
   description:
-    "The agent loop is a while loop. Call the LLM, check for " +
-    "tool calls, execute them, repeat. Here's the exact pattern " +
-    "that LangChain's AgentExecutor, CrewAI, and AutoGen all implement.",
+    "The agent loop is a while loop: call the LLM, run any tool " +
+    "calls, feed results back, repeat. The exact pattern inside " +
+    "LangChain's AgentExecutor, CrewAI and AutoGen — plus how retries " +
+    "and max-iteration guards fit in.",
   date: "2026-04-03",
+  lastDepthUpdate: "2026-12-30",
   keywords: [
     "agent loop",
     "agent loop explained",
+    "langchain agent loop",
+    "llm agent loop",
+    "ai agent retry loops",
     "ReAct pattern",
     "ReAct agent Python",
     "LangChain AgentExecutor",

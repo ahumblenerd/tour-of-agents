@@ -49,13 +49,17 @@ const sections: BlogPost["sections"] = [
 
 export const langchainAlternatives: BlogPost = {
   slug: "langchain-alternatives",
-  title: "LangChain Alternatives in 2026: 8 Real Options (Plus When to Pick Each)",
+  title: "LangChain Alternatives (2026): Mastra, LangGraph, Pydantic AI + 5 More",
   description:
-    "If LangChain feels heavier than your problem, here are eight real alternatives — plain Python, LangGraph, CrewAI, Vercel AI SDK, Mastra, Pydantic AI, AWS Strands, AutoGen — and the question to ask before picking one.",
+    "LangChain alternatives compared honestly: plain Python, LangGraph, CrewAI, Vercel AI SDK, Mastra, Pydantic AI, AWS Strands, AutoGen — what each is good at, and the three questions that pick one for you.",
   date: "2026-05-07",
+  lastDepthUpdate: "2026-12-30",
   keywords: [
     "langchain alternative",
     "langchain alternatives",
+    "alternatives to langchain",
+    "langchain competitors",
+    "langchain vs mastra",
     "lightweight langchain alternative",
     "langchain agentexecutor alternative",
     "langchain agentexecutor replacement",

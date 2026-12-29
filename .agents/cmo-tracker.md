@@ -115,3 +115,25 @@
 7. `f3610b7` — Semantic Kernel + Haystack added to comparisons
 8. `6cf8fda` — keyword-research + content-publisher skills
 9. (pending) — HuggingFace blog post + sitemap update
+
+## Review 2026-12-30 (after the ~6-month hands-off gap)
+
+Data sources: GSC + GA4 web UI (Composio connections for both had expired; PostHog was logged out, so no funnel numbers this time).
+
+| Signal | July 2026 | Dec 2026 (last 28d) |
+|---|---|---|
+| GSC clicks / 28d | ~140 (decision threshold) | 276 |
+| GSC impressions / 28d | — | 23.1K, CTR 1.2%, avg pos 13.4 |
+| GA4 sessions / 28d | — | 1,095 (Direct 553 @ 13.7% engaged = mostly bots, Singapore-heavy; Organic 393 @ 56%; AI Assistant 57 @ 58%, 2m13s) |
+| Cal.com bookings | 0 | 0 booking emails since July; ~20 booking-page views/week |
+
+Diagnosis: autopilot SEO doubled clicks, but the leak is CTR, not ranking. Three pages held ~16.6K impressions over 90d at 0.3–1.2% CTR because titles didn't match queries:
+- /blog/langchain-alternatives — "langchain alternatives" 1,775 impr, 0 clicks, pos ~18
+- /compare/anthropic-sdk — searched as "claude agent sdk" / "anthropic agent sdk"; title said "Anthropic Agent SDK vs Building from Scratch"
+- /blog/what-is-the-agent-loop — "agent loop" 262 impr, pos ~11
+
+Shipped:
+- Retitled + re-described those 3 pages around the searched query (regression test: `src/lib/seo/ctr-titles.test.ts`)
+- Certificate LinkedIn share moved off `share-offsite` (drops the URL on mobile app hand-off) to the feed composer with prefilled text; added "Add to LinkedIn profile" (certification form, credential URL = certificate page)
+
+Recheck ~2027-01-27: CTR on the 3 pages (target >1.5%), `share_clicked` by method incl. `linkedin_profile`.
