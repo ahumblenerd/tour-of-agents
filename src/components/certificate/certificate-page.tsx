@@ -4,23 +4,22 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { trackShareClicked } from "@/lib/analytics/posthog";
 import { toast } from "sonner";
+import {
+  certUrl,
+  linkedinAddToProfileUrl,
+  linkedinShareUrl,
+  twitterShareUrl,
+} from "@/lib/certificate/share-links";
 
 interface CertificatePageProps {
   name: string;
 }
 
-function certUrl(name: string) {
-  return `https://tinyagents.dev/certificate?name=${encodeURIComponent(name)}`;
-}
-
-function shareText(name: string) {
-  return `${name} completed A Tour of Agents — built an AI agent framework in ~60 lines of Python. No LangChain needed.\n\n${certUrl(name)}`;
-}
-
 export function CertificatePage({ name }: CertificatePageProps) {
   const url = certUrl(name);
-  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText(name))}`;
-  const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  const twitterUrl = twitterShareUrl(name);
+  const linkedinUrl = linkedinShareUrl(name);
+  const addToProfileUrl = linkedinAddToProfileUrl(name);
 
   return (
     <div className="min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center px-4 py-12">
@@ -49,6 +48,16 @@ export function CertificatePage({ name }: CertificatePageProps) {
                 onClick={() => trackShareClicked("linkedin")}
               >
                 Share on LinkedIn
+              </a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a
+                href={addToProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackShareClicked("linkedin_profile")}
+              >
+                Add to LinkedIn profile
               </a>
             </Button>
             <Button variant="outline" asChild>
