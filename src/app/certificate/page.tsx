@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CertificatePage } from "@/components/certificate/certificate-page";
+import { certificateImagePath } from "@/lib/certificate/og-image";
 
 const SITE = "https://tinyagents.dev";
 
@@ -14,7 +15,7 @@ export async function generateMetadata({
   const title = `${displayName} completed A Tour of Agents`;
   const description =
     "9 lessons. 60 lines of Python. Built an AI agent framework from scratch — no LangChain, no abstractions.";
-  const ogImage = `${SITE}/api/og/certificate?name=${encodeURIComponent(displayName)}&v=2`;
+  const ogImage = `${SITE}${certificateImagePath(displayName)}`;
   const url = `${SITE}/certificate?name=${encodeURIComponent(displayName)}`;
 
   return {
