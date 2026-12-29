@@ -14,7 +14,7 @@ export async function generateMetadata({
   const title = `${displayName} completed A Tour of Agents`;
   const description =
     "9 lessons. 60 lines of Python. Built an AI agent framework from scratch — no LangChain, no abstractions.";
-  const ogImage = `${SITE}/api/og/certificate?name=${encodeURIComponent(displayName)}`;
+  const ogImage = `${SITE}/api/og/certificate?name=${encodeURIComponent(displayName)}&v=2`;
   const url = `${SITE}/certificate?name=${encodeURIComponent(displayName)}`;
 
   return {
@@ -24,7 +24,7 @@ export async function generateMetadata({
       title,
       description,
       url,
-      images: [{ url: ogImage, width: 1200, height: 630 }],
+      images: [{ url: ogImage, secureUrl: ogImage, type: "image/png", width: 1200, height: 630, alt: title }],
       type: "website",
     },
     twitter: {

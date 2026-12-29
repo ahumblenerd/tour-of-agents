@@ -17,17 +17,9 @@ describe("certUrl", () => {
 describe("linkedinShareUrl", () => {
   const u = new URL(linkedinShareUrl("José O'Brien"));
 
-  // share-offsite drops the url param when mobile hands off to the
-  // LinkedIn app; the feed composer with prefilled text survives it.
-  it("uses the feed composer, not share-offsite", () => {
-    expect(u.origin + u.pathname).toBe("https://www.linkedin.com/feed/");
-    expect(u.searchParams.get("shareActive")).toBe("true");
-  });
-
-  it("prefills text that ends with the certificate URL so LinkedIn unfurls it", () => {
-    const text = u.searchParams.get("text")!;
-    expect(text).toContain("José O'Brien");
-    expect(text.trim().endsWith(CERT)).toBe(true);
+  it("uses share-offsite so LinkedIn unfurls the OG certificate card", () => {
+    expect(u.origin + u.pathname).toBe("https://www.linkedin.com/sharing/share-offsite/");
+    expect(u.searchParams.get("url")).toBe(CERT);
   });
 });
 

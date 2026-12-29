@@ -10,14 +10,13 @@ function shareText(name: string): string {
 }
 
 /**
- * LinkedIn feed composer with prefilled text. We avoid
- * /sharing/share-offsite/?url= because on phones LinkedIn hands the
- * link to its app, which often opens an empty composer (URL dropped).
- * The certificate URL is last in the text so LinkedIn unfurls its OG card.
+ * LinkedIn share-offsite with the certificate URL, so LinkedIn builds the
+ * post from the page's OG card (image + title). Known trade-off: on some
+ * phones the hand-off to the LinkedIn app can drop the url param.
  */
 export function linkedinShareUrl(name: string): string {
-  const q = new URLSearchParams({ shareActive: "true", text: shareText(name) });
-  return `https://www.linkedin.com/feed/?${q}`;
+  const q = new URLSearchParams({ url: certUrl(name) });
+  return `https://www.linkedin.com/sharing/share-offsite/?${q}`;
 }
 
 /** Opens LinkedIn's "Add license or certification" form, pre-filled. */
