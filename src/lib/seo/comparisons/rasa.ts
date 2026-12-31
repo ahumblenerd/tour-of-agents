@@ -13,7 +13,7 @@ export const rasa: FrameworkComparison = {
     "Rasa tutorial", "Rasa skills",
   ],
   intro:
-    "Rasa is a platform for building, testing, and running customer-facing conversational agents in chat and voice. You describe what the agent does as skills, using the same open Markdown format as Agent Skills, add tools in Python, and an orchestrator runs the conversation. Its older open-source framework, built on intents and stories, is in maintenance mode.",
+    "Rasa is a platform for building, testing, and running customer-facing conversational agents in chat and voice. You describe what the agent does as skills: Markdown files with a short header, modeled on the open Agent Skills format. You add tools in Python, and an orchestrator runs the conversation. Its older open-source framework, built on intents and stories, is in maintenance mode.",
   rows: [
     { concept: "Agent", framework: "Skills written in plain language, based on the open Agent Skills format (`skill.md`), run by an orchestrator that picks the active skill each turn", plain: "A system prompt plus a function that calls an LLM" },
     { concept: "Tools", framework: "`@tool` functions in the skill's `tools.py`, found automatically, or tools from an MCP server", plain: "A dict of callables: `tools[name](**args)`" },
@@ -46,10 +46,10 @@ export const rasa: FrameworkComparison = {
     },
   ],
   faqs: [
-    { question: "What is Rasa and what is it used for?", answer: "Rasa is a platform for building, testing, and running customer-facing conversational agents in chat and voice. You describe tasks as skills in a portable Markdown format, add tools in Python, and an orchestrator runs the conversation. It's used mostly by larger companies in areas like banking, telecom, insurance, and healthcare." },
+    { question: "What is Rasa and what is it used for?", answer: "Rasa is a platform for building, testing, and running customer-facing conversational agents in chat and voice. You describe tasks as skills in Markdown, modeled on the open Agent Skills format, add tools in Python, and an orchestrator runs the conversation. It's used mostly by larger companies in areas like banking, telecom, insurance, and healthcare." },
     { question: "How does Rasa compare to using LLMs directly?", answer: "Rasa uses an LLM too, and you choose which one. The difference is what surrounds it: Rasa decides which skills and tools the model can use at each point, checks tool calls before they run, and handles topic changes and memory. Calling an LLM directly is more flexible and faster to prototype, and you build those parts yourself." },
     { question: "Do I need Rasa to build a chatbot?", answer: "No. A simple chatbot needs an LLM API call, a system prompt, and a tools dict, about 60 lines of code. Rasa helps when customers depend on the agent, some steps can't be skipped, or it has to run on your own infrastructure." },
-    { question: "Is Rasa free?", answer: "There's a free trial edition for one agent, with up to 1,000 external or 100 internal conversations a month. Enterprise is priced on request. Rasa Open Source is still available under Apache-2.0, but it's in maintenance mode." },
+    { question: "Is Rasa free?", answer: "There's a free Developer Edition for one agent, with up to 1,000 external or 100 internal conversations a month. Enterprise is priced on request. Rasa Open Source is still available under Apache-2.0, but it's in maintenance mode." },
   ],
   references: {
     officialSite: "https://rasa.com/",
