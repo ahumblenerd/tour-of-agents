@@ -33,6 +33,10 @@ order_eligible:
   type: bool
 refund_issued:
   type: bool
+refund_declined:
+  type: bool
+  description: True once the customer knows why there's no refund.
+  llm_settable: true
 refund_reason:
   type: categorical
   enum_values: [damaged, late, wrong_item]
@@ -49,7 +53,7 @@ language:
   mutable: true        # can change mid-session
 \`\`\`
 
-By default the model can't write to memory. Only tools can, unless you mark a field [\`llm_settable\`](https://rasa.com/docs/mantle/reference/memory-yml#llm_settable). So the model can note a refund reason, but it can't decide that an order is eligible.
+By default the model can't write to memory. Tools can. The model can only fill in a field you mark [\`llm_settable\`](https://rasa.com/docs/mantle/reference/memory-yml#llm_settable), or one a \`collect:\` step asks the customer for. So the model can note a refund reason, or that it turned a refund down, but it can't decide that an order is eligible.
 
 LangGraph splits memory differently: a checkpointer for the thread, and [a store](https://docs.langchain.com/oss/python/langgraph/stores) for anything that should outlive it. You design what goes in each one.
 
@@ -110,7 +114,9 @@ graph = builder.compile(checkpointer=InMemorySaver())
 name: refund
 description: Refund an order, return an item, get money back
 complete_when:
-  condition: "memory.refund.refund_issued == True"
+  condition: >
+    memory.refund.refund_issued == True
+    or memory.refund.refund_declined == True
 tool_constraints:
   - issue_refund:
       requires: "memory.refund.order_eligible == True"
@@ -119,7 +125,7 @@ tool_constraints:
 ---
 
 Ask which order the customer wants to refund, then check if it's eligible.
-If it isn't, explain why.
+If it isn't, explain why, then record that the refund was declined.
 \`\`\`
 
 Order status is a second skill. There's no code for the detour, the way back or the confirmation, because those are built in.
@@ -135,7 +141,7 @@ Both versions leave out the business logic. LangGraph needs \`classify\`, \`is_y
 - People change topic, correct themselves and circle back, in chat or on a call.
 - Some steps can't be skipped, like an eligibility check or a clear yes before money moves.
 - It has to run on-premises or in your own cloud, with the model you choose.
-- You want to start free. The free trial edition covers one agent, with up to 1,000 external conversations a month. [Enterprise](https://rasa.com/pricing) is priced on request.`,
+- You want to start free. The free Developer Edition covers one agent, with up to 1,000 external conversations a month. [Enterprise](https://rasa.com/pricing) is priced on request.`,
   sharedConcerns: `Each one has its own way of thinking to learn. LangGraph has state channels, reducers, checkpointers and interrupts. Rasa has skills, memory, tool constraints and [ordered blocks](https://rasa.com/docs/mantle/build-guide/ordered-blocks).
 
 Neither removes the hard part, which is deciding what the agent should do when a conversation goes sideways, and testing that it does. If the job is one model and two tools, plain Python is still the quickest way to start.`,
