@@ -235,15 +235,16 @@
     {
       "slug": "rasa",
       "officialSite": "https://rasa.com/",
-      "docs": "https://rasa.com/docs/",
+      "docs": "https://rasa.com/docs/mantle",
       "github": "https://github.com/RasaHQ/rasa",
-      "introBlog": "https://rasa.com/blog/how-to-put-next-generation-ai-assistants-in-production-today-with-calm",
+      "introBlog": null,
       "paper": null,
       "notableReferences": [
-        { "title": "Rasa CALM — Conversational AI with Language Models", "url": "https://rasa.com/docs/learn/concepts/calm/", "why": "Official documentation for the CALM dialogue paradigm at the heart of modern Rasa." },
-        { "title": "Rasa Developer Edition: Revolutionizing LLM-Powered Chatbots", "url": "https://rasa.com/blog/rasa-developer-edition-revolutionizing-llm-powered-chatbots", "why": "Official Rasa blog post on the LLM-native Developer Edition." }
+        { "title": "Agent Skills specification", "url": "https://agentskills.io/specification", "why": "The open format that Rasa skills are based on." },
+        { "title": "Rasa skills", "url": "https://rasa.com/docs/mantle/skills", "why": "Official documentation for skills, the unit you build Rasa agents from." },
+        { "title": "The Rasa runtime loop", "url": "https://rasa.com/docs/mantle/orchestration/runtime-loop", "why": "Official documentation for what happens on each conversation turn." }
       ],
-      "mcpRelevant": false
+      "mcpRelevant": true
     },
     {
       "slug": "semantic-kernel",
